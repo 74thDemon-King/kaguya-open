@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>Kaguya</title>
+  <link rel="icon" href="/static/core-mark.svg">
+  <link rel="stylesheet" href="/static/app.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to Kaguya's core</a>
+
+  <!-- Milestone 20: the core fills the window; everything else is a quiet overlay above it,
+       opened on purpose and closed with Escape. -->
+  <header class="topbar" id="topbar">
+    <p class="wordmark" aria-hidden="true">Kaguya</p>
+    <div class="presence" id="presence">
+      <span class="presence-name sr-only">Kaguya is</span>
+      <span class="presence-state" id="presence-state" role="status" aria-live="polite">…</span>
+      <!-- what Kaguya is doing now, in words: written from the core's own state (app.js) -->
+      <span class="activity" id="activity" data-activity="idle"><span class="sr-only">Activity: </span><span id="activity-word">Idle</span></span>
+      <span class="paused-chip hidden" id="paused-chip" role="note">Secretary Mode paused</span>
+    </div>
+    <!-- Secretary Mode, always shown and one confirmation away: the button prepares the
+         change through the same /api/action protocol the Privacy overlay uses (nothing
+         changes), and the inline confirmation sends that prepared id back on Confirm. -->
+    <div class="mode-control" id="mode-control" data-on="unknown">
+      <button class="ghost mode-toggle" id="mode-toggle" type="button" aria-haspopup="dialog"
+              aria-expanded="false" aria-controls="mode-confirm"><span class="mode-word">Secretary Mode</span><span class="mode-colon">:</span> <span id="mode-state">…</span></button>
+      <div class="mode-confirm" id="mode-confirm" role="dialog" aria-modal="false"
+           aria-labelledby="mode-confirm-title" aria-describedby="mode-confirm-body" hidden>
+        <p class="mode-confirm-title" id="mode-confirm-title"></p>
+        <p class="mode-confirm-body" id="mode-confirm-body"></p>
+        <div class="buttons">
+          <button class="primary" id="mode-confirm-yes" type="button"></button>
+          <button class="ghost" id="mode-confirm-no" type="button">Cancel</button>
+        </div>
+        <p class="message" id="mode-confirm-message" role="status"></p>
+        <!-- not a second step: it closes this question, changes nothing and shows the panel -->
+        <button class="ghost opener mode-privacy" id="mode-privacy" type="button" data-overlay="panel" aria-controls="panel" aria-expanded="false">Privacy and permissions</button>
+      </div>
+    </div>
+    <div class="topbar-tools" role="group" aria-label="Kaguya controls">
+      <button class="ghost core-motion" id="core-motion" type="button" aria-pressed="true">Motion: On</button>
+      <button class="ghost opener" type="button" data-overlay="rail" aria-controls="rail" aria-expanded="false">Views</button>
+      <button class="ghost opener" type="button" data-overlay="ask" aria-controls="ask" aria-expanded="false">Ask</button>
+    </div>
+  </header>
+
+  <!-- The presence surface: Kaguya's core, full-screen, the first thing on the page. -->
+  <main id="main" tabindex="-1">
+    <div class="stage" id="stage"></div>
+  </main>
+
+  <!-- Overlay: navigation -->
+  <nav class="rail overlay left" id="rail" aria-label="Views" data-open="false">
+    <div class="overlay-head">
+      <h2>Views</h2>
+      <button class="ghost close" type="button" data-close="rail" aria-label="Close views">Close</button>
+    </div>
+    <ul role="list">
+      <li><button type="button" data-view="today">Today</button></li>
+      <li><button type="button" data-view="projects">Projects</button></li>
+      <li><button type="button" data-view="commitments">Commitments <span class="count" id="count-commitments"></span></button></li>
+      <li><button type="button" data-view="review">Review Queue <span class="count" id="count-review"></span></button></li>
+      <li><button type="button" data-view="initiatives">Initiatives</button></li>
+      <li><button type="button" data-view="sources">Sources</button></li>
+      <li><button type="button" data-view="actions">Actions</button></li>
+      <li><button type="button" data-view="activity">Activity</button></li>
+    </ul>
+    <button class="ghost opener rail-privacy" type="button" data-overlay="panel" aria-controls="panel" aria-expanded="false">Privacy and Secretary Mode</button>
+    <p class="rail-note">To turn the core, drag it, or focus it and use the arrow keys. Home returns it.</p>
+    <p class="rail-note">Local only · nothing leaves this Mac</p>
+  </nav>
+
+  <!-- Overlay: the chosen view -->
+  <section class="sheet overlay right" id="sheet" aria-label="View" data-open="false">
+    <header class="view-head">
+      <div>
+        <div class="eyebrow" id="eyebrow"></div>
+        <h1 id="title" tabindex="-1">Today</h1>
+      </div>
+      <button class="ghost close" type="button" data-close="sheet" aria-label="Close this view">Close</button>
+    </header>
+    <div id="view" class="view" aria-live="polite"></div>
+  </section>
+
+  <!-- Overlay: the item selected on the core -->
+  <aside class="details-overlay overlay right" id="details" aria-label="Selected item" data-open="false">
+    <div class="focus" id="focus" data-mode="default" aria-live="polite"></div>
+  </aside>
+
+  <!-- Overlay: privacy and Secretary Mode -->
+  <aside class="panel overlay right" id="panel" aria-label="Kaguya presence and privacy" data-open="false">
+    <div class="overlay-head">
+      <h2>Privacy and Secretary Mode</h2>
+      <button class="ghost close" type="button" data-close="panel" aria-label="Close privacy">Close</button>
+    </div>
+    <p class="presence-sentence"><span class="faint">Kaguya now: </span><span id="presence-sentence"></span></p>
+
+    <section class="mode-block" aria-label="Secretary Mode">
+      <div class="mode-row"><span class="mode-name">Secretary Mode</span><span class="mode" id="st-mode">…</span></div>
+      <div id="mode-actions"></div>
+    </section>
+
+    <section class="privacy" aria-label="Privacy">
+      <h3><span class="privacy-mark" aria-hidden="true"></span>Privacy</h3>
+      <p id="st-privacy"></p>
+      <p class="faint" id="st-activity"></p>
+    </section>
+
+    <section class="capabilities" aria-label="What Kaguya can and cannot do">
+      <h3>Boundaries</h3>
+      <dl>
+        <dt>Microphone</dt><dd id="st-mic">…</dd>
+        <dt>Screen</dt><dd id="st-screen">…</dd>
+        <dt>Cloud processing</dt><dd id="st-cloud">…</dd>
+        <dt>Approved sources</dt><dd id="st-sources">…</dd>
+      </dl>
+    </section>
+  </aside>
+
+  <!-- Overlay: Kaguya's answer, over the core, for a typed or a spoken request alike: the
+       question, the validated answer, details and evidence on request, a proposal's
+       confirmation, and the controls of the answer being spoken. Closing it stops speech. -->
+  <section class="card-overlay overlay" id="card" aria-label="Kaguya's answer" data-open="false">
+    <div class="overlay-head card-head">
+      <h2>Kaguya <span class="answer-kind" id="answer-kind" hidden></span></h2>
+      <button class="ghost close" type="button" data-close="card" aria-label="Close this answer">Close</button>
+    </div>
+    <div class="card-body" id="card-body" tabindex="0" role="group" aria-label="Question and answer">
+      <div id="answer" aria-live="polite" aria-busy="false"></div>
+      <p class="card-note" id="card-note" hidden></p>
+    </div>
+    <div class="voice-confirm" id="voice-confirm" role="group" aria-labelledby="voice-confirm-text" hidden>
+      <p id="voice-confirm-text">Nothing has been done yet. Do you want to go ahead?</p>
+      <label class="sr-only" for="voice-confirm-input" id="voice-confirm-label">Type what the confirmation asks for</label>
+      <input id="voice-confirm-input" type="text" autocomplete="off" spellcheck="false" hidden>
+      <div class="buttons">
+        <button class="primary" id="voice-confirm-yes" type="button">Yes, go ahead</button>
+        <button class="ghost" id="voice-confirm-no" type="button">No, leave it</button>
+      </div>
+    </div>
+    <!-- this answer's voice: spoken by itself when voice output is ready; every control acts at once -->
+    <div class="speech-controls" id="speech-controls" role="group" aria-label="Speech for this answer" hidden>
+      <span class="speech-state" id="speech-state"></span>
+      <button class="ghost" id="speech-pause" type="button">Pause</button>
+      <button class="primary" id="speech-resume" type="button" hidden>Resume</button>
+      <button class="ghost" id="speech-stop" type="button">Stop</button>
+      <button class="ghost" id="speech-mute" type="button">Mute this answer</button>
+      <button class="ghost" id="speech-again" type="button" hidden>Speak again</button>
+      <span class="speech-limit" id="speech-limit" hidden></span>
+    </div>
+  </section>
+
+  <!-- Overlay: the typed Ask. Its answer opens in the card above. -->
+  <section class="ask-overlay overlay bottom" id="ask" aria-label="Type to Kaguya" data-open="false">
+    <div class="overlay-head">
+      <h2>Ask</h2>
+      <button class="ghost close" type="button" data-close="ask" aria-label="Close Ask">Close</button>
+    </div>
+    <form class="ask" id="ask-form" data-timeout-ms="45000">
+      <label class="sr-only" for="ask-input">Type to Kaguya</label>
+      <input id="ask-input" type="text" autocomplete="off" placeholder="Type to Kaguya">
+      <button class="primary" type="submit">Ask</button>
+    </form>
+    <p class="hint ask-extra">Type to Kaguya, or press Start Listening on the main screen. Either way the answer is shown, and spoken when voice output is ready. Try “Hello, what is your name?”</p>
+    <p class="faint ask-extra">Voice <span class="unavailable" id="st-voice">Off</span> <span id="st-voice-sentence"></span></p>
+    <p class="sr-only" id="ask-status" role="status" aria-live="polite" aria-atomic="true"></p>
+  </section>
+
+  <!-- Push to talk, on the main screen: enabled only when the server says voice is ready, and
+       otherwise disabled with the server's reason as its description. The microphone opens only
+       after Start Listening, for one request of at most 15 seconds. -->
+  <div class="voice-controls" id="voice-controls" role="group" aria-label="Voice" data-state="idle">
+    <span class="voice-state" id="voice-state" role="status" aria-live="polite" aria-atomic="true"></span>
+    <div class="voice-row">
+      <span class="voice-note" id="voice-note" aria-hidden="true"></span>
+      <button class="ghost" id="voice-cancel" type="button" hidden>Cancel</button>
+      <button class="mic" id="voice-listen" type="button" aria-pressed="false" aria-label="Start listening" aria-describedby="voice-help" disabled><svg class="mic-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3M9 21h6"/></svg><svg class="stop-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="7" y="7" width="10" height="10" rx="1.5"/></svg><span class="mic-label" id="voice-listen-label">Start Listening</span></button>
+    </div>
+    <p class="sr-only" id="voice-help"></p>
+  </div>
+
+  <p class="sr-only" id="announce" role="status" aria-live="polite" aria-atomic="true"></p>
+  <script src="/static/core/gl.js"></script>
+  <script src="/static/core/core.js"></script>
+  <script src="/static/app.js"></script>
+</body>
+</html>

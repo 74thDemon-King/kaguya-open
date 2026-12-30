@@ -1,0 +1,25 @@
+# Python and tools
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.DS_Store
+.env
+.env.*
+.venv/
+venv/
+node_modules/
+dist/
+build/
+*.egg-info/
+*.log
+.claude/
+
+# Kaguya's private data, models and audio: never part of this repository
+.kaguya/
+models/
+vosk-model*/
+*.gguf
+*.safetensors
+*.wav
+*.m4a
+audit.jsonl

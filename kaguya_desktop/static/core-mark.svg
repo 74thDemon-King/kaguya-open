@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="Kaguya">
+  <!-- Kaguya's core as a tab icon: the outer ring, one tilted orbit, the axis with its two
+       seals and the lit nucleus. Drawn light on a dark disc, so it reads on any tab. -->
+  <circle cx="16" cy="16" r="15.5" fill="#0a1122"/>
+  <circle cx="16" cy="16" r="12.6" fill="none" stroke="#8fb0ea" stroke-width="1.8"/>
+  <ellipse cx="16" cy="16" rx="12.2" ry="4.4" fill="none" stroke="#dce8ff" stroke-width="1.9" transform="rotate(-20 16 16)"/>
+  <path d="M16 5.5v21" stroke="#f2f7ff" stroke-width="1.6" stroke-linecap="round"/>
+  <path d="M16 2.6l2.3 2.9-2.3 2.9-2.3-2.9zM16 23.6l2.3 2.9-2.3 2.9-2.3-2.9z" fill="#f2f7ff"/>
+  <circle cx="16" cy="16" r="3.7" fill="#f7faff"/>
+  <circle cx="26.6" cy="11.4" r="1.9" fill="#e2563a"/>
+</svg>

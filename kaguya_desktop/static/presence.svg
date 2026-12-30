@@ -1,0 +1,161 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="Kaguya">
+  <!-- Kaguya's tab icon: a lit core, an orbit and linked nodes, with one small vermilion mark.
+       Generated geometry: a once-subdivided icosphere mesh, an orbit, linked nodes. -->
+  <defs>
+    <radialGradient id="core" cx="42%" cy="38%" r="70%">
+      <stop offset="0" stop-color="#f2f7ff" stop-opacity=".95"/>
+      <stop offset=".5" stop-color="#9fb8e6" stop-opacity=".55"/>
+      <stop offset="1" stop-color="#1c2f57" stop-opacity=".35"/>
+    </radialGradient>
+    <radialGradient id="halo" cx="50%" cy="50%" r="50%">
+      <stop offset=".5" stop-color="#bcd2f5" stop-opacity=".22"/>
+      <stop offset="1" stop-color="#bcd2f5" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <circle cx="60" cy="54" r="46" fill="url(#halo)"/>
+  <g fill="#e6eefc" fill-opacity=".8">
+    <circle cx="13" cy="20" r="1"/><circle cx="22" cy="12" r=".7"/><circle cx="31" cy="18" r=".9"/>
+    <circle cx="106" cy="24" r="1.1"/><circle cx="100" cy="92" r=".8"/>
+  </g>
+  <path d="M13 20L22 12L31 18" stroke="#cfe0fb" stroke-opacity=".3" stroke-width=".5" fill="none"/>
+  <ellipse cx="60" cy="54" rx="52" ry="15" fill="none" stroke="#cfe0fb" stroke-opacity=".28" stroke-width=".7" transform="rotate(-14 60 54)"/>
+  <circle cx="60" cy="54" r="26" fill="url(#core)"/>
+  <g stroke="#dce8ff" stroke-width=".45" fill="none">
+    <path d="M48.3 71.3L46.3 58.6" stroke-opacity="0.44"/>
+    <path d="M48.3 71.3L59.9 67.0" stroke-opacity="0.44"/>
+    <path d="M48.3 71.3L60.0 77.7" stroke-opacity="0.40"/>
+    <path d="M48.3 71.3L46.4 76.0" stroke-opacity="0.36"/>
+    <path d="M48.3 71.3L37.9 64.2" stroke-opacity="0.39"/>
+    <path d="M71.7 77.1L73.6 70.4" stroke-opacity="0.36"/>
+    <path d="M71.7 77.1L60.0 77.7" stroke-opacity="0.34"/>
+    <path d="M71.7 77.1L60.1 79.4" stroke-opacity="0.28"/>
+    <path d="M71.7 77.1L82.1 67.6" stroke-opacity="0.31"/>
+    <path d="M71.7 77.1L73.7 73.1" stroke-opacity="0.26"/>
+    <path d="M48.3 30.9L37.9 40.4" stroke-opacity="0.27"/>
+    <path d="M48.3 30.9L46.3 34.9" stroke-opacity="0.32"/>
+    <path d="M48.3 30.9L59.9 28.6" stroke-opacity="0.30"/>
+    <path d="M48.3 30.9L60.0 30.3" stroke-opacity="0.24"/>
+    <path d="M48.3 30.9L46.4 37.6" stroke-opacity="0.22"/>
+    <path d="M71.7 36.7L82.1 43.8" stroke-opacity="0.19"/>
+    <path d="M71.7 36.7L73.6 32.0" stroke-opacity="0.22"/>
+    <path d="M71.7 36.7L60.0 30.3" stroke-opacity="0.18"/>
+    <path d="M71.7 36.7L60.1 41.0" stroke-opacity="0.14"/>
+    <path d="M71.7 36.7L73.7 49.4" stroke-opacity="0.14"/>
+    <path d="M71.6 33.8L59.9 36.6" stroke-opacity="0.41"/>
+    <path d="M71.6 33.8L73.6 45.0" stroke-opacity="0.42"/>
+    <path d="M71.6 33.8L82.1 42.1" stroke-opacity="0.36"/>
+    <path d="M71.6 33.8L73.6 32.0" stroke-opacity="0.33"/>
+    <path d="M71.6 33.8L59.9 28.6" stroke-opacity="0.36"/>
+    <path d="M71.6 58.8L59.9 51.3" stroke-opacity="0.49"/>
+    <path d="M71.6 58.8L59.9 67.0" stroke-opacity="0.47"/>
+    <path d="M71.6 58.8L73.6 70.4" stroke-opacity="0.44"/>
+    <path d="M71.6 58.8L82.1 56.8" stroke-opacity="0.44"/>
+    <path d="M71.6 58.8L73.6 45.0" stroke-opacity="0.46"/>
+    <path d="M48.4 49.2L46.4 63.0" stroke-opacity="0.12"/>
+    <path d="M48.4 49.2L37.9 51.2" stroke-opacity="0.14"/>
+    <path d="M48.4 49.2L46.4 37.6" stroke-opacity="0.14"/>
+    <path d="M48.4 49.2L60.1 41.0" stroke-opacity="0.11"/>
+    <path d="M48.4 49.2L60.1 56.7" stroke-opacity="0.09"/>
+    <path d="M48.4 74.2L60.1 79.4" stroke-opacity="0.22"/>
+    <path d="M48.4 74.2L46.4 76.0" stroke-opacity="0.25"/>
+    <path d="M48.4 74.2L37.9 65.9" stroke-opacity="0.22"/>
+    <path d="M48.4 74.2L46.4 63.0" stroke-opacity="0.16"/>
+    <path d="M48.4 74.2L60.1 71.4" stroke-opacity="0.17"/>
+    <path d="M71.7 63.5L73.7 73.1" stroke-opacity="0.16"/>
+    <path d="M71.7 63.5L60.1 71.4" stroke-opacity="0.13"/>
+    <path d="M71.7 63.5L60.1 56.7" stroke-opacity="0.10"/>
+    <path d="M71.7 63.5L73.7 49.4" stroke-opacity="0.12"/>
+    <path d="M71.7 63.5L82.2 59.5" stroke-opacity="0.15"/>
+    <path d="M86.0 54.0L82.1 56.8" stroke-opacity="0.34"/>
+    <path d="M86.0 54.0L82.1 67.6" stroke-opacity="0.30"/>
+    <path d="M86.0 54.0L82.1 43.8" stroke-opacity="0.25"/>
+    <path d="M86.0 54.0L82.1 42.1" stroke-opacity="0.32"/>
+    <path d="M86.0 54.0L82.2 59.5" stroke-opacity="0.24"/>
+    <path d="M34.0 54.0L37.9 65.9" stroke-opacity="0.26"/>
+    <path d="M34.0 54.0L37.9 64.2" stroke-opacity="0.33"/>
+    <path d="M34.0 54.0L37.8 48.5" stroke-opacity="0.34"/>
+    <path d="M34.0 54.0L37.9 40.4" stroke-opacity="0.28"/>
+    <path d="M34.0 54.0L37.9 51.2" stroke-opacity="0.24"/>
+    <path d="M48.3 44.5L46.3 58.6" stroke-opacity="0.46"/>
+    <path d="M48.3 44.5L59.9 51.3" stroke-opacity="0.48"/>
+    <path d="M48.3 44.5L37.8 48.5" stroke-opacity="0.43"/>
+    <path d="M48.3 44.5L59.9 36.6" stroke-opacity="0.45"/>
+    <path d="M48.3 44.5L46.3 34.9" stroke-opacity="0.42"/>
+    <path d="M46.3 58.6L59.9 51.3" stroke-opacity="0.48"/>
+    <path d="M46.3 58.6L59.9 67.0" stroke-opacity="0.47"/>
+    <path d="M46.3 58.6L37.9 64.2" stroke-opacity="0.41"/>
+    <path d="M46.3 58.6L37.8 48.5" stroke-opacity="0.43"/>
+    <path d="M59.9 51.3L59.9 67.0" stroke-opacity="0.49"/>
+    <path d="M59.9 51.3L59.9 36.6" stroke-opacity="0.47"/>
+    <path d="M59.9 51.3L73.6 45.0" stroke-opacity="0.48"/>
+    <path d="M59.9 67.0L73.6 70.4" stroke-opacity="0.44"/>
+    <path d="M59.9 67.0L60.0 77.7" stroke-opacity="0.42"/>
+    <path d="M73.6 70.4L60.0 77.7" stroke-opacity="0.39"/>
+    <path d="M73.6 70.4L82.1 56.8" stroke-opacity="0.40"/>
+    <path d="M73.6 70.4L82.1 67.6" stroke-opacity="0.36"/>
+    <path d="M60.0 77.7L60.1 79.4" stroke-opacity="0.31"/>
+    <path d="M60.0 77.7L46.4 76.0" stroke-opacity="0.34"/>
+    <path d="M60.1 79.4L46.4 76.0" stroke-opacity="0.28"/>
+    <path d="M60.1 79.4L73.7 73.1" stroke-opacity="0.22"/>
+    <path d="M60.1 79.4L60.1 71.4" stroke-opacity="0.19"/>
+    <path d="M46.4 76.0L37.9 65.9" stroke-opacity="0.27"/>
+    <path d="M46.4 76.0L37.9 64.2" stroke-opacity="0.34"/>
+    <path d="M37.9 65.9L37.9 64.2" stroke-opacity="0.30"/>
+    <path d="M37.9 65.9L46.4 63.0" stroke-opacity="0.18"/>
+    <path d="M37.9 65.9L37.9 51.2" stroke-opacity="0.21"/>
+    <path d="M37.9 64.2L37.8 48.5" stroke-opacity="0.38"/>
+    <path d="M37.8 48.5L37.9 40.4" stroke-opacity="0.33"/>
+    <path d="M37.8 48.5L46.3 34.9" stroke-opacity="0.38"/>
+    <path d="M82.1 56.8L82.1 67.6" stroke-opacity="0.35"/>
+    <path d="M82.1 56.8L73.6 45.0" stroke-opacity="0.43"/>
+    <path d="M82.1 56.8L82.1 42.1" stroke-opacity="0.37"/>
+    <path d="M82.1 67.6L73.7 73.1" stroke-opacity="0.25"/>
+    <path d="M82.1 67.6L82.2 59.5" stroke-opacity="0.25"/>
+    <path d="M59.9 36.6L73.6 45.0" stroke-opacity="0.45"/>
+    <path d="M59.9 36.6L46.3 34.9" stroke-opacity="0.41"/>
+    <path d="M59.9 36.6L59.9 28.6" stroke-opacity="0.39"/>
+    <path d="M73.6 45.0L82.1 42.1" stroke-opacity="0.40"/>
+    <path d="M37.9 40.4L46.3 34.9" stroke-opacity="0.33"/>
+    <path d="M37.9 40.4L37.9 51.2" stroke-opacity="0.23"/>
+    <path d="M37.9 40.4L46.4 37.6" stroke-opacity="0.22"/>
+    <path d="M46.3 34.9L59.9 28.6" stroke-opacity="0.36"/>
+    <path d="M46.4 63.0L37.9 51.2" stroke-opacity="0.15"/>
+    <path d="M46.4 63.0L60.1 71.4" stroke-opacity="0.13"/>
+    <path d="M46.4 63.0L60.1 56.7" stroke-opacity="0.10"/>
+    <path d="M37.9 51.2L46.4 37.6" stroke-opacity="0.18"/>
+    <path d="M73.7 73.1L60.1 71.4" stroke-opacity="0.17"/>
+    <path d="M73.7 73.1L82.2 59.5" stroke-opacity="0.20"/>
+    <path d="M60.1 71.4L60.1 56.7" stroke-opacity="0.11"/>
+    <path d="M82.1 43.8L82.1 42.1" stroke-opacity="0.28"/>
+    <path d="M82.1 43.8L73.6 32.0" stroke-opacity="0.24"/>
+    <path d="M82.1 43.8L73.7 49.4" stroke-opacity="0.17"/>
+    <path d="M82.1 43.8L82.2 59.5" stroke-opacity="0.20"/>
+    <path d="M82.1 42.1L73.6 32.0" stroke-opacity="0.31"/>
+    <path d="M73.6 32.0L59.9 28.6" stroke-opacity="0.30"/>
+    <path d="M73.6 32.0L60.0 30.3" stroke-opacity="0.24"/>
+    <path d="M59.9 28.6L60.0 30.3" stroke-opacity="0.27"/>
+    <path d="M60.0 30.3L46.4 37.6" stroke-opacity="0.19"/>
+    <path d="M60.0 30.3L60.1 41.0" stroke-opacity="0.16"/>
+    <path d="M46.4 37.6L60.1 41.0" stroke-opacity="0.14"/>
+    <path d="M60.1 41.0L60.1 56.7" stroke-opacity="0.09"/>
+    <path d="M60.1 41.0L73.7 49.4" stroke-opacity="0.11"/>
+    <path d="M60.1 56.7L73.7 49.4" stroke-opacity="0.10"/>
+    <path d="M73.7 49.4L82.2 59.5" stroke-opacity="0.15"/>
+  </g>
+  <g fill="#f2f7ff">
+    <circle cx="48.3" cy="71.3" r=".9"/>
+    <circle cx="71.6" cy="58.8" r=".9"/>
+    <circle cx="48.3" cy="44.5" r=".9"/>
+    <circle cx="46.3" cy="58.6" r=".9"/>
+    <circle cx="59.9" cy="51.3" r=".9"/>
+    <circle cx="59.9" cy="67.0" r=".9"/>
+    <circle cx="73.6" cy="70.4" r=".9"/>
+    <circle cx="59.9" cy="36.6" r=".9"/>
+    <circle cx="73.6" cy="45.0" r=".9"/>
+  </g>
+  <path d="M103 41L86 58M103 41L95 70" stroke="#cfe0fb" stroke-opacity=".35" stroke-width=".5"/>
+  <circle cx="103" cy="41" r="2.2" fill="#e6eefc"/>
+  <circle cx="86" cy="58" r="1.3" fill="#cfe0fb" fill-opacity=".8"/>
+  <circle cx="95" cy="70" r="1.1" fill="#cfe0fb" fill-opacity=".7"/>
+  <circle cx="60" cy="104" r="2.4" fill="#d4462b"/>
+</svg>

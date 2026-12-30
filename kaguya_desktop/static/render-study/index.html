@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#04060d">
+  <title>Kaguya — Render study</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="study.css">
+</head>
+<body data-state="calm" data-gl="pending">
+  <canvas id="scene" tabindex="0" role="application" aria-roledescription="3D core" aria-label="The Kaguya core, a runic construct inside its network lattice, rendered in 3D with sample data" aria-describedby="turn-hint"></canvas>
+
+  <header class="bar">
+    <div class="brand"><span class="mark" aria-hidden="true">✦</span><span>KAGUYA</span><span class="sub">render study / 06 · sample data only</span></div>
+    <div class="controls">
+      <div class="states" role="group" aria-label="Presence state">
+        <button type="button" data-set-state="calm" aria-pressed="true">Calm</button>
+        <button type="button" data-set-state="focused" aria-pressed="false">Focused</button>
+        <button type="button" data-set-state="review" aria-pressed="false">Review</button>
+        <button type="button" data-set-state="alert" aria-pressed="false">Alert</button>
+        <button type="button" data-set-state="paused" aria-pressed="false">Paused</button>
+      </div>
+      <button type="button" id="motion" class="motion" aria-pressed="true">Motion: On</button>
+    </div>
+  </header>
+
+  <div id="labels" class="labels"></div>
+
+  <footer class="caption" aria-live="polite">
+    <p class="eyebrow">Kaguya · <span id="state-word">Calm</span></p>
+    <p id="state-line" class="line">Nothing needs you. The core breathes slowly.</p>
+    <p id="turn-hint" class="hint">Drag to turn the core. With the core focused, arrow keys turn it and Home returns it.</p>
+  </footer>
+
+  <aside id="panel" class="panel" hidden aria-labelledby="panel-title">
+    <button type="button" id="panel-close" class="close" aria-label="Close details">×</button>
+    <p id="panel-kind" class="eyebrow"></p>
+    <h2 id="panel-title"></h2>
+    <p id="panel-line" class="panel-line"></p>
+    <dl id="panel-rows"></dl>
+    <p class="note">Sample item. Nothing here is read from your files.</p>
+  </aside>
+
+  <details id="dev" class="dev" open>
+    <summary>Sample voice events · developer only</summary>
+    <p class="dev-note">Synthetic events shaped like a voice session's. No microphone, speaker or voice provider is used, and no sound plays.</p>
+    <div class="dev-row" role="group" aria-label="Sample voice state">
+      <button type="button" data-voice-state="idle" aria-pressed="true">Idle</button>
+      <button type="button" data-voice-state="listening" aria-pressed="false">Listening</button>
+      <button type="button" data-voice-state="thinking" aria-pressed="false">Thinking</button>
+      <button type="button" data-voice-state="speaking" aria-pressed="false">Speaking</button>
+      <button type="button" data-voice-state="confirming" aria-pressed="false">Confirming</button>
+      <button type="button" data-voice-state="error" aria-pressed="false">Error</button>
+      <button type="button" data-voice-state="paused" aria-pressed="false">Paused</button>
+    </div>
+    <div class="dev-row">
+      <button type="button" id="sample-step">Step sample sequence</button>
+      <button type="button" id="sample-timing" aria-pressed="true">Timing: marks</button>
+      <button type="button" id="soak" aria-pressed="false">Soak 60 s</button>
+    </div>
+    <div class="dev-row" role="group" aria-label="Rendering quality">
+      <button type="button" data-quality="full" aria-pressed="true">Quality: Full</button>
+      <button type="button" data-quality="reduced" aria-pressed="false">Reduced</button>
+      <button type="button" data-quality="fallback" aria-pressed="false">Fallback</button>
+    </div>
+    <p id="dev-status" class="dev-status" aria-live="polite"></p>
+  </details>
+
+  <div id="fallback" class="fallback" hidden>
+    <p>This study needs WebGL2, which this browser did not provide.</p>
+  </div>
+
+  <script src="../core/gl.js"></script>
+  <script src="../core/core.js"></script>
+  <script src="study.js"></script>
+</body>
+</html>
